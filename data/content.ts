@@ -31,7 +31,7 @@ export const hero = {
 
 export const about = {
   paragraph:
-    "Hi! I'm Pranav, a third-year Electrical Engineering student at UC Irvine specializing in Semiconductors & Optoelectronics. I'm currently a Hardware Engineering Intern at Tesla working on PCB design and failure analysis, and a Hardware/Software R&D Engineer at UCI's HERO Lab, where I split my time between analog circuit design and embedded firmware. Before that, I spent the summer validating wireless sensor hardware at Revvo AI. Outside of that, I like building things from scratch to understand them better, from RISC-V processors in Verilog to custom PCBs and embedded sensor projects.",
+    "Hi! I'm Pranav, a third-year Electrical Engineering student at UC Irvine specializing in Semiconductors & Optoelectronics. I'm currently a Hardware Engineering Intern at Tesla working on PCB design and failure analysis. Before that, I spent the summer validating wireless sensor hardware at Revvo AI and worked as a Hardware/Software R&D Engineer at UCI's HERO Lab, where I split my time between analog circuit design and embedded firmware. Outside of that, I like building things from scratch to understand them better, from RISC-V processors in Verilog to custom PCBs and embedded sensor projects.",
   // Drop your photo at /public/about.jpg and it will appear automatically.
   photo: "/about.jpg",
 };
@@ -104,7 +104,7 @@ export const experience: Experience[] = [
     role: "Hardware Engineering Intern",
     company: "Tesla",
     location: "Palo Alto, CA",
-    dates: "September 2026 – December 2026",
+    dates: "September 2026 – Present",
     bullets: [
       "Automating board-level DFT and test development for Keysight i3070 ICT and x1149 JTAG boundary-scan platforms, scripting in Python and Korn shell and using BSDL device models to build scan chains, sequence execution, and parse parametric measurements",
       "Engineered custom PCBAs and modular bed-of-nails test fixtures alongside design EEs from schematic capture through assembly and bring-up, applying board-level DFT to route 120+ probe points and reach 94% nodal access for structural ICT/JTAG coverage",
@@ -115,7 +115,7 @@ export const experience: Experience[] = [
     role: "Hardware Validation Intern",
     company: "Revvo AI",
     location: "San Mateo, CA",
-    dates: "June 2026 – September 2026",
+    dates: "May 2026 – August 2026",
     bullets: [
       "Reviewed schematics and PCB designs for a battery-powered wireless sensor node, catching pre-fabrication issues before they became field failures",
       "Built an automated test framework in Python interfacing with an oscilloscope, JLink, and programmable power supply, cutting manual bench-characterization time significantly",
@@ -126,7 +126,7 @@ export const experience: Experience[] = [
     role: "Hardware/Software R&D Engineer",
     company: "HERO Lab, UC Irvine",
     location: "Irvine, CA",
-    dates: "March 2026 – Present",
+    dates: "March 2026 – September 2026",
     bullets: [
       "Designed the analog front-end for a grant-funded contactless heart-sound sensing system, building a multi-channel MEMS microphone array for capturing weak cardiac signals",
       "Built a sensor-fusion algorithm that weights each microphone by SNR and distance to reconstruct clean heart-rate signals, prototyped in Python and ported to embedded firmware",
