@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Pranav Rao | Hardware Engineer",
   description:
-    "Hardware engineer working on RTL, embedded systems, and circuit design. UC Irvine EE student building FPGA cores, embedded firmware, and PCBs.",
+    "Hardware engineer working on RTL, embedded systems, and circuit design. UC Irvine Computer Engineering student building FPGA cores, embedded firmware, and PCBs.",
 };
 
 export default function RootLayout({

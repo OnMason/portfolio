@@ -19,12 +19,12 @@ export const navLinks = [
 export const hero = {
   headline: "Hardware Engineer | RTL, Embedded Systems & Circuit Design",
   subheadline:
-    "UC Irvine EE student (Semiconductors & Optoelectronics) building FPGA cores, embedded firmware, and PCBs. Currently a Hardware Engineering Intern at Tesla, working on PCB design and failure analysis.",
+    "UC Irvine Computer Engineering student building FPGA cores, embedded firmware, and PCBs. Currently a Hardware Engineering Intern at Tesla, working on PCB design and failure analysis.",
 };
 
 export const about = {
   paragraph:
-    "Hi! I'm Pranav, a third-year Electrical Engineering student at UC Irvine specializing in Semiconductors & Optoelectronics. I'm currently a Hardware Engineering Intern at Tesla working on PCB design and failure analysis. Before that, I spent the summer validating wireless sensor hardware at Revvo AI and worked as a Hardware/Software R&D Engineer at UCI's HERO Lab, where I split my time between analog circuit design and embedded firmware. Outside of that, I like building things from scratch to understand them better, from RISC-V processors in Verilog to custom PCBs and embedded sensor projects.",
+    "Hi! I'm Pranav, a third-year Computer Engineering student at UC Irvine. I'm currently a Hardware Engineering Intern at Tesla working on PCB design and failure analysis. Before that, I spent the summer validating wireless sensor hardware at Revvo AI and worked as a Hardware/Software R&D Engineer at UCI's HERO Lab, where I split my time between analog circuit design and embedded firmware. Outside of that, I like building things from scratch to understand them better, from RISC-V processors in Verilog to custom PCBs and embedded sensor projects.",
   // Drop your photo at /public/about.jpg and it will appear automatically.
   photo: "/about.jpg",
 };
