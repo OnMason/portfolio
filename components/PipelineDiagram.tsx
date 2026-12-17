@@ -17,10 +17,21 @@ const stageColor: Record<string, string> = {
   stall: "var(--color-flare)",
 };
 
+const legend = [
+  ["IF", "Fetch"],
+  ["ID", "Decode"],
+  ["EX", "Execute"],
+  ["MEM", "Memory"],
+  ["WB", "Writeback"],
+  ["stall", "Stall"],
+];
+
 export default function PipelineDiagram() {
   return (
     <figure className="min-w-0">
-      <table className="pipeline w-full table-fixed border-separate border-spacing-1 text-center text-[10px] tabular-nums sm:text-xs">
+      <table
+        aria-label="Five-stage RISC-V pipeline timing for a load-use hazard: one stall cycle, then forwarding"
+        className="pipeline w-full table-fixed border-separate border-spacing-1 text-center text-[10px] tabular-nums sm:text-xs">
         <thead className="text-zinc-500">
           <tr>
             <th className="w-[24%] text-left font-normal">Cycle</th>
@@ -58,9 +69,20 @@ export default function PipelineDiagram() {
           ))}
         </tbody>
       </table>
-      <figcaption className="mt-3 text-xs leading-relaxed text-zinc-500">
-        A load-use hazard from my pipelined RV32I core: one stall cycle
-        (dashed), then the value is forwarded to EX. Hover a row to trace it.
+      <figcaption className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-zinc-400">
+        {legend.map(([stage, label]) => (
+          <span key={stage} className="flex items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className={`size-2.5 rounded-sm border ${stage === "stall" ? "border-dashed" : ""}`}
+              style={{
+                borderColor: stageColor[stage],
+                background: stage === "stall" ? "transparent" : stageColor[stage],
+              }}
+            />
+            {label}
+          </span>
+        ))}
       </figcaption>
     </figure>
   );
