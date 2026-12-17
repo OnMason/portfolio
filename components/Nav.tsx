@@ -16,7 +16,7 @@ export default function Nav() {
             <a
               key={link.href}
               href={link.href}
-              className="text-zinc-400 transition-colors hover:text-zinc-100"
+              className="text-zinc-400 transition-colors hover:text-signal"
             >
               {link.label}
             </a>

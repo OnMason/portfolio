@@ -1,26 +1,55 @@
+import type { CSSProperties } from "react";
 import Section from "@/components/Section";
-import { skillGroups } from "@/data/content";
+import { skillGroups, type SkillLevel } from "@/data/content";
+
+const groupAccents: Record<string, string> = {
+  Hardware: "var(--color-copper)",
+  Software: "var(--color-signal)",
+  "AI/ML": "var(--color-lilac)",
+};
+
+const levels: SkillLevel[] = ["Advanced", "Intermediate", "Beginner"];
 
 export default function Skills() {
   return (
     <Section id="skills" title="Skills">
-      <div className="space-y-10">
+      <div className="grid gap-10 md:grid-cols-3">
         {skillGroups.map((group) => (
-          <div key={group.title}>
-            <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">
+          <div
+            key={group.title}
+            data-spotlight="soft"
+            style={{ "--accent": groupAccents[group.title] } as CSSProperties}
+            className="-m-4 rounded-xl p-4"
+          >
+            <h3 className="border-b border-[color-mix(in_srgb,var(--accent)_45%,transparent)] pb-3 text-base font-semibold text-zinc-100">
               {group.title}
             </h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {group.skills.map((skill) => (
-                <li
-                  key={skill.name}
-                  className="flex items-baseline gap-2 rounded-md border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 transition-colors hover:border-zinc-600"
-                >
-                  <span className="text-sm text-zinc-200">{skill.name}</span>
-                  <span className="text-xs text-zinc-500">{skill.level}</span>
-                </li>
-              ))}
-            </ul>
+            <dl className="mt-4 space-y-4 text-sm leading-relaxed">
+              {levels.map((level) => {
+                const names = group.skills
+                  .filter((skill) => skill.level === level)
+                  .map((skill) => skill.name);
+                if (names.length === 0) return null;
+                return (
+                  <div key={level}>
+                    <dt
+                      className={
+                        level === "Advanced" ? "text-[var(--accent)]" : "text-zinc-500"
+                      }
+                    >
+                      {level}
+                    </dt>
+                    <dd
+                      className={
+                        level === "Advanced" ? "text-zinc-100" : "text-zinc-400"
+                      }
+                    >
+                      {names.join(", ")}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
           </div>
         ))}
       </div>

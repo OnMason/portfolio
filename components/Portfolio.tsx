@@ -1,15 +1,27 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Section from "@/components/Section";
 import { projects } from "@/data/content";
 
+function accentFor(tags: string[]) {
+  const has = (pattern: RegExp) => tags.some((tag) => pattern.test(tag));
+  if (has(/Verilog|RISC-V|RTL|SVA/)) return "var(--color-copper)";
+  if (has(/PyTorch|Python/)) return "var(--color-lilac)";
+  if (has(/ESP32|Embedded/)) return "var(--color-phosphor)";
+  return "var(--color-signal)";
+}
+
 export default function Portfolio() {
   return (
     <Section id="portfolio" title="Portfolio">
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-start gap-6 sm:grid-cols-2">
         {projects.map((project) => (
           <article
             key={project.title}
-            className="flex flex-col overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/40 transition-colors hover:border-zinc-700"
+            data-spotlight
+            data-tilt
+            style={{ "--accent": accentFor(project.tags) } as CSSProperties}
+            className="flex flex-col overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/40"
           >
             {project.image ? (
               <div className="relative aspect-video border-b border-zinc-800 bg-zinc-900">
@@ -35,14 +47,22 @@ export default function Portfolio() {
               <h3 className="text-base font-semibold text-zinc-100">
                 {project.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                {project.description}
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                {project.summary}
               </p>
+              <details className="mt-3 text-sm">
+                <summary className="cursor-pointer text-zinc-500 transition-colors hover:text-zinc-200">
+                  Details
+                </summary>
+                <p className="mt-2 leading-relaxed text-zinc-400">
+                  {project.description}
+                </p>
+              </details>
               <ul className="mt-4 flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded bg-zinc-800 px-2 py-0.5 text-xs text-zinc-400"
+                    className="chip px-2 py-0.5 text-xs"
                   >
                     {tag}
                   </li>
@@ -53,7 +73,7 @@ export default function Portfolio() {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-zinc-700 px-3 py-1.5 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-400 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-md border border-zinc-700 px-3 py-1.5 text-sm font-medium text-zinc-200 transition-colors hover:border-[var(--accent)] hover:text-white"
                 >
                   <svg
                     viewBox="0 0 16 16"

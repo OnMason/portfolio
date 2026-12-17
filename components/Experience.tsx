@@ -1,33 +1,46 @@
+import type { CSSProperties } from "react";
 import Section from "@/components/Section";
 import { experience } from "@/data/content";
+
+const accents = [
+  "var(--color-flare)",
+  "var(--color-signal)",
+  "var(--color-lilac)",
+  "var(--color-phosphor)",
+];
 
 export default function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <div className="space-y-6">
-        {experience.map((job) => (
+      <div className="divide-y divide-zinc-800">
+        {experience.map((job, i) => (
           <article
             key={`${job.role}-${job.company}`}
-            className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-6 transition-colors hover:border-zinc-700"
+            data-spotlight="soft"
+            style={{ "--accent": accents[i % accents.length] } as CSSProperties}
+            className="-mx-4 grid gap-3 rounded-xl px-4 py-8 md:grid-cols-[13rem_1fr] md:gap-8"
           >
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <h3 className="text-lg font-semibold text-zinc-100">
-                {job.role}{" "}
-                <span className="font-normal text-zinc-400">
-                  — {job.company}
-                </span>
+            <p className="text-sm leading-relaxed text-zinc-500">
+              <span className="block text-zinc-300">{job.dates}</span>
+              {job.location}
+            </p>
+            <div>
+              <h3 className="flex items-center gap-2.5 text-lg font-semibold text-zinc-100">
+                <span
+                  aria-hidden="true"
+                  className="size-2 rounded-full bg-[var(--accent)]"
+                />
+                {job.company}
               </h3>
-              <p className="shrink-0 text-sm text-zinc-500">
-                {job.location ? `${job.location} | ${job.dates}` : job.dates}
-              </p>
+              <p className="pl-[1.125rem] text-sm text-zinc-400">{job.role}</p>
+              {job.bullets.length > 0 && (
+                <ul className="mt-4 ml-[1.125rem] max-w-2xl list-disc space-y-2 pl-4 text-sm leading-relaxed text-zinc-400 marker:text-zinc-600">
+                  {job.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              )}
             </div>
-            {job.bullets.length > 0 && (
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-400">
-                {job.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            )}
           </article>
         ))}
       </div>

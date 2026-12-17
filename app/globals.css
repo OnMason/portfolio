@@ -1,6 +1,146 @@
 @import "tailwindcss";
 
+@theme {
+  --color-copper: #e0a458;
+  --color-signal: #5ccfe6;
+  --color-lilac: #b49cff;
+  --color-phosphor: #7ee8a8;
+  --color-flare: #ff7f8e;
+}
+
+/* Registered so the spotlight radius can transition smoothly. */
+@property --spot {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
 ::selection {
-  background-color: var(--color-zinc-700);
-  color: var(--color-zinc-100);
+  background-color: color-mix(in srgb, var(--color-lilac) 35%, transparent);
+  color: var(--color-zinc-50);
+}
+
+/* Page-wide glow that trails the mouse. */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    560px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(92 207 230 / 0.07),
+    rgb(180 156 255 / 0.04) 40%,
+    transparent 70%
+  );
+}
+
+:root[data-pointer] .cursor-glow {
+  opacity: 1;
+}
+
+/* Card spotlight: a soft fill plus a lit border under the pointer. */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+  transition: --spot 0.35s ease-out;
+}
+
+[data-spotlight]:hover {
+  --spot: 320px;
+}
+
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--sx, 50%) var(--sy, 50%),
+    color-mix(in srgb, var(--accent, var(--color-signal)) 14%, transparent),
+    transparent var(--spot, 0px)
+  );
+}
+
+[data-spotlight]:not([data-spotlight="soft"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--sx, 50%) var(--sy, 50%),
+    var(--accent, var(--color-signal)),
+    transparent calc(var(--spot, 0px) * 0.6)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Tilt toward the pointer. The resting transform is the identity so the
+   stacking context never changes on hover. */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    --spot 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-spotlight],
+  [data-tilt] {
+    transition: none;
+  }
+}
+
+/* Pipeline diagram stages, colored per stage. */
+.stage {
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  translate: 0;
+  transition: opacity 0.2s ease;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: stage-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--cycle) * 110ms + 150ms);
+  }
+}
+
+.stage-stall {
+  border-style: dashed;
+  background: transparent;
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* Hovering one instruction dims the others. */
+.pipeline:has(tbody tr:hover) tbody tr:not(:hover) .stage {
+  opacity: 0.3;
+}
+
+.chip {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: color-mix(in srgb, var(--accent) 85%, white);
 }

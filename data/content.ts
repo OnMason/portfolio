@@ -17,9 +17,9 @@ export const navLinks = [
 ];
 
 export const hero = {
-  headline: "Hardware Engineer | RTL, Embedded Systems & Circuit Design",
+  headline: "Pranav Rao | RTL, SoC Architecture & FPGA",
   subheadline:
-    "UC Irvine Computer Engineering student building FPGA cores, embedded firmware, and PCBs. Currently a Hardware Engineering Intern at Tesla, working on PCB design and failure analysis.",
+    "UC Irvine Computer Engineering student building RISC-V cores, hardware accelerators, and FPGA designs. Currently a Hardware Engineering Intern at Tesla, working on PCB design and failure analysis.",
 };
 
 export const about = {
@@ -147,6 +147,8 @@ export type Project = {
   imageAlt?: string;
   // Optional small italic caption rendered beneath the image.
   imageCaption?: string;
+  // One or two lines shown on the card; description sits behind "Details".
+  summary: string;
   description: string;
   tags: string[];
   link: string;
@@ -158,6 +160,7 @@ export const projects: Project[] = [
     image: "/projects/rv32i.png",
     imageAlt:
       "Vivado simulation waveform showing clock, reset, and register values across processor cycles",
+    summary: "All 37 user-level instructions with forwarding and hazard handling. 1.32 CPI, 500 random programs with 0 mismatches.",
     description:
       "Designed a 5-stage pipelined RISC-V (RV32I) processor in SystemVerilog supporting all 37 user-level instructions, with EX/MEM and MEM/WB forwarding, load-use stall logic, and EX-stage branch resolution with a 2-cycle flush, averaging 1.32 CPI in simulation. Verified with a self-checking constrained-random testbench and scoreboard against an untimed ISA reference model (500 programs, ~218,000 instructions, 0 mismatches), the full 40-test riscv-tests rv32ui suite, 35 SVA assertions, and all 117 functional coverage bins, catching 25 of 25 injected RTL bugs in mutation testing.",
     tags: ["SystemVerilog", "RISC-V", "SVA", "Vivado", "Design Verification"],
@@ -165,7 +168,10 @@ export const projects: Project[] = [
   },
   {
     title: "Systolic Array Matrix-Multiply Accelerator",
-    image: null,
+    image: "/projects/systolic.svg",
+    imageAlt:
+      "Diagram of a 4 by 4 systolic array with matrix A entering from the left and matrix B from the top",
+    summary: "Parameterized INT8 matrix multiplier with clock-domain-crossing FIFOs. 4,198 multiplies with 0 mismatches.",
     description:
       "Designed a parameterized N×N output-stationary systolic array for INT8 matrix multiplication in SystemVerilog, with N² multiply-accumulate cells, 32-bit accumulators, and a requantization stage (round, shift, saturate, ReLU) completing in 3N−2 steps. Built dual-clock asynchronous FIFOs with Gray-coded pointers and two-flop synchronizers for safe clock-domain crossing. Verified with constrained-random testbenches and 30 SVA assertions across 900 FIFO tests and 4,198 matrix multiplies (four array sizes, five seeds) with 0 mismatches, catching 22 of 24 injected bugs in mutation testing.",
     tags: ["SystemVerilog", "SVA", "CDC", "RTL Design", "INT8 Accelerator"],
@@ -176,6 +182,7 @@ export const projects: Project[] = [
     image: "/projects/rv32i.png",
     imageAlt:
       "Vivado simulation waveform showing clock, reset, and register values across processor cycles",
+    summary: "A 9-module Verilog core, later extended into the 5-stage pipeline.",
     description:
       "Designed and verified a 9-module single-cycle RISC-V (RV32I) processor in Verilog, supporting R-type, I-type, load, and store instructions. Built a custom 32-bit ALU, synchronous register file, and full datapath, verified through a self-written Vivado testbench with cycle-accurate waveform analysis. Later extended into the 5-stage pipelined core above.",
     tags: ["Verilog", "RISC-V", "RTL Design", "Vivado", "Computer Architecture"],
@@ -186,6 +193,7 @@ export const projects: Project[] = [
     image: "/projects/trashcan.png",
     imageAlt:
       "Prototype build with the trash can lid open, driven by a breadboarded ultrasonic sensor and servo",
+    summary: "Touchless lid with interrupt-driven sensing and under 100 ms response.",
     description:
       "Built a touchless trash can using an HC-SR04 ultrasonic sensor with interrupt-driven echo timing, achieving sub-100ms lid response across a calibrated 0–30cm range. Designed servo actuation logic in Embedded C with a non-blocking auto-close timer, tested across 50+ repeatable cycles.",
     tags: ["Embedded C", "ESP32", "Interrupt-Driven", "Sensors", "PWM"],
@@ -197,6 +205,7 @@ export const projects: Project[] = [
     imageAlt:
       "Glowing LED and resistor on a breadboard wired to an ESP32 development board",
     imageCaption: "illustrative",
+    summary: "Tells HDPE from PET by how each reflects different wavelengths.",
     description:
       "Designed a mixed-signal circuit using an RGB LED and photodiode sensing to differentiate plastic types (HDPE vs. PET) by wavelength-dependent reflectance, across 2+ functional prototypes. Built the analog capture chain feeding an ESP32 for real-time signal processing, emitting an optical signature for classification.",
     tags: ["Mixed-Signal Circuit", "ESP32", "Photodiode Sensing", "Optical Sensing"],
@@ -207,6 +216,7 @@ export const projects: Project[] = [
     image: "/projects/weather.png",
     imageAlt:
       "16x2 LCD display node showing live temperature and humidity readings from the sensor node",
+    summary: "Two ESP32-C3 nodes: one senses, one displays over WiFi.",
     description:
       "Built a two-node ESP32-C3 weather monitor: a sensor node reads temperature, humidity (AHT20, ±0.2°C/±2% RH), and ambient light, then transmits live readings over WiFi to a separate display node running a 16x2 I2C LCD, refreshing every 10 seconds for a stable readout.",
     tags: ["ESP32", "WiFi", "IoT", "I2C", "Sensors"],
@@ -217,6 +227,7 @@ export const projects: Project[] = [
     image: "/projects/rppg.png",
     imageAlt:
       "Welch power spectral density plot with the detected heart-rate peak marked at 90.1 BPM",
+    summary: "Heart rate from face video, validated on the UBFC dataset.",
     description:
       "Built a real-time rPPG (remote photoplethysmography) pipeline in Python using MediaPipe facial landmark detection and Fourier-based signal processing to extract heart rate from video, validated against 100+ patients from the UBFC dataset. Trained and benchmarked PhysNet and DeepPhys models in PyTorch for vitals emulation.",
     tags: ["Python", "PyTorch", "Signal Processing", "Computer Vision", "MediaPipe"],
@@ -227,6 +238,7 @@ export const projects: Project[] = [
     image: "/projects/radio.png",
     imageAlt:
       "Finished FM/AM radio in a clear acrylic case with a lit seven-segment frequency display and four-button interface",
+    summary: "20+ components soldered and debugged from multi-page schematics.",
     description:
       "Hand-soldered a fully functional FM/AM radio from 20+ discrete components and ICs around an RDA5807 tuner, covering the full FM (87.5–108 MHz) and AM (530–1700 kHz) broadcast bands with a 4-button volume and tuning interface. Built end-to-end from multi-page schematics — component selection through board bring-up — debugging reception failures down to cold joints and grounding faults with a multimeter.",
     tags: ["Analog Circuits", "RF", "Soldering", "RDA5807", "Schematic Reading"],
