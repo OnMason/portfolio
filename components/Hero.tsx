@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import PipelineDiagram from "@/components/PipelineDiagram";
+import NocMesh from "@/components/NocMesh";
 import { hero, site } from "@/data/content";
 
 export default function Hero() {
@@ -52,7 +52,7 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <PipelineDiagram />
+      <NocMesh />
     </section>
   );
 }

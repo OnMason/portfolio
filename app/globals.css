@@ -107,36 +107,44 @@
   }
 }
 
-/* Pipeline diagram stages, colored per stage. */
-.stage {
-  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
-  translate: 0;
-  transition: opacity 0.2s ease;
+/* Network-on-chip mesh in the hero. */
+.noc-link {
+  transition:
+    stroke 0.3s ease,
+    stroke-width 0.3s ease;
+}
+
+.noc-tile {
+  scale: 1;
+  transform-box: fill-box;
+  transform-origin: center;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: stage-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(var(--cycle) * 110ms + 150ms);
+    transition: scale 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
 
-.stage-stall {
-  border-style: dashed;
-  background: transparent;
+.noc-tile:hover {
+  scale: 1.06;
 }
 
-@keyframes stage-in {
-  from {
-    opacity: 0;
-    translate: 0 6px;
-  }
+.noc-tile-body {
+  fill: color-mix(in srgb, var(--accent) 8%, var(--color-zinc-950));
+  stroke: color-mix(in srgb, var(--accent) 35%, transparent);
+  stroke-width: 1.5;
+  transition:
+    fill 0.2s ease,
+    stroke 0.2s ease;
 }
 
-/* Hovering one instruction dims the others. */
-.pipeline:has(tbody tr:hover) tbody tr:not(:hover) .stage {
-  opacity: 0.3;
+.noc-tile-body[data-active] {
+  fill: color-mix(in srgb, var(--accent) 22%, var(--color-zinc-950));
+  stroke: var(--accent);
+}
+
+.noc-tile:focus-visible .noc-tile-body {
+  stroke: var(--color-zinc-50);
+  stroke-width: 2.5;
 }
 
 .chip {
